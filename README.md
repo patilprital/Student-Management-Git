@@ -17,3 +17,4 @@ A simple Student Management System developed using HTML, CSS, and JavaScript.
 
 ## Version Control
 Git and GitHub
+Project Status: Development in Progress
