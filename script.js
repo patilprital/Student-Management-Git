@@ -1,0 +1,58 @@
+
+let students = [];
+
+function addStudent() {
+    let name = document.getElementById("name").value;
+    let roll = document.getElementById("roll").value;
+
+    if (name === "" || roll === "") {
+        alert("Please enter student details");
+        return;
+    }
+
+    students.push({ name: name, roll: roll });
+
+    document.getElementById("name").value = "";
+    document.getElementById("roll").value = "";
+
+    displayStudents();
+}
+
+function displayStudents() {
+    let list = document.getElementById("studentList");
+    list.innerHTML = "";
+
+    students.forEach((student, index) => {
+        let li = document.createElement("li");
+
+        li.innerHTML = student.name + " - " + student.roll +
+            ' <button onclick="deleteStudent(' + index + ')">Delete</button>';
+
+        list.appendChild(li);
+    });
+}
+
+function deleteStudent(index) {
+    students.splice(index, 1);
+    displayStudents();
+}
+
+function searchStudent() {
+    let search = document.getElementById("search").value.toLowerCase();
+    let list = document.getElementById("studentList");
+    list.innerHTML = "";
+
+    students.forEach((student, index) => {
+        if (
+            student.name.toLowerCase().includes(search) ||
+            student.roll.toLowerCase().includes(search)
+        ) {
+            let li = document.createElement("li");
+
+            li.innerHTML = student.name + " - " + student.roll +
+                ' <button onclick="deleteStudent(' + index + ')">Delete</button>';
+
+            list.appendChild(li);
+        }
+    });
+}
