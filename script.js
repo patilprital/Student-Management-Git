@@ -5,10 +5,10 @@ function addStudent() {
     let name = document.getElementById("name").value;
     let roll = document.getElementById("roll").value;
 
-    if (name === "" || roll === "") {
-        alert("Please enter student details");
-        return;
-    }
+    if (students.some(student => student.roll === roll)) {
+    alert("Roll Number already exists!");
+    return;
+}
 
     students.push({ name: name, roll: roll });
 
