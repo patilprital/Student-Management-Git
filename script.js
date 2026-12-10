@@ -55,4 +55,9 @@ function searchStudent() {
             list.appendChild(li);
         }
     });
+if (list.innerHTML === "") {
+    let li = document.createElement("li");
+    li.innerText = "No students found!";
+    list.appendChild(li);
+}
 }
