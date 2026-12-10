@@ -33,10 +33,13 @@ function displayStudents() {
 }
 
 function deleteStudent(index) {
-    students.splice(index, 1);
-    displayStudents();
-}
+    let confirmDelete = confirm("Are you sure you want to delete this student?");
 
+    if (confirmDelete) {
+        students.splice(index, 1);
+        displayStudents();
+    }
+}
 function searchStudent() {
     let search = document.getElementById("search").value.toLowerCase();
     let list = document.getElementById("studentList");
